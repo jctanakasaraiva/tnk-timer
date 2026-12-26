@@ -4,7 +4,7 @@ Aplicação estática (HTML, CSS e JavaScript), sem backend ou processo de build
 
 ## Recursos
 
-- Duração de teste padrão de 20 segundos e alerta inicial em 15 segundos.
+- Duração padrão de 60 segundos e alerta inicial em 15 segundos.
 - Toque no círculo para iniciar ou reiniciar a contagem do começo; não há modo de pausa.
 - Bipes dos últimos 10 segundos acelerando de 750 ms até 50 ms, no ritmo do exemplo de áudio. O alerta configurado toca três vezes.
 - O som final padrão é um bip único contínuo de 660 Hz, no tom original.

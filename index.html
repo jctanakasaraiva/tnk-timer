@@ -30,13 +30,13 @@
       </header>
 
       <section class="timer-section" aria-label="Countdown">
-        <button class="timer-orbit" id="timer-action" type="button" aria-label="Iniciar countdown de 20 segundos">
+        <button class="timer-orbit" id="timer-action" type="button" aria-label="Iniciar countdown de 60 segundos">
           <svg class="timer-ring" viewBox="0 0 300 300" aria-hidden="true">
             <circle class="ring-track" cx="150" cy="150" r="136"></circle>
             <circle class="ring-progress" id="ring-progress" cx="150" cy="150" r="136"></circle>
           </svg>
           <span class="timer-center">
-            <span class="timer-value" id="timer-value" role="timer" aria-live="off">00:20</span>
+            <span class="timer-value" id="timer-value" role="timer" aria-live="off">01:00</span>
           </span>
         </button>
       </section>
@@ -56,7 +56,7 @@
 
         <label class="field-label" for="duration-input">Duração do countdown</label>
         <div class="number-field">
-          <input id="duration-input" name="duration" type="number" min="1" max="86400" step="1" value="20" inputmode="numeric" required>
+          <input id="duration-input" name="duration" type="number" min="1" max="86400" step="1" value="60" inputmode="numeric" required>
           <span>segundos</span>
         </div>
         <p class="field-note">De 1 segundo até 24 horas.</p>

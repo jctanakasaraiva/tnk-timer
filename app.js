@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DEFAULTS = { duration: 20, alert: 15, volume: 50, sound: "continuous-beep" };
+  const DEFAULTS = { duration: 60, alert: 15, volume: 50, sound: "continuous-beep" };
   const SETTINGS_KEY = "tempo-countdown-settings";
   const CIRCUMFERENCE = 2 * Math.PI * 136;
   const MIN_DURATION = 1;
@@ -49,13 +49,13 @@
     try {
       const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
       if (!saved || typeof saved !== "object") return { ...DEFAULTS };
+      const savedSettingsVersion = Number(saved.settingsVersion ?? 0);
       const storedDuration = Number(saved.duration ?? DEFAULTS.duration);
-      const duration = saved.settingsVersion == null && storedDuration === 60
+      const duration = savedSettingsVersion < 3 && storedDuration === 20
         ? DEFAULTS.duration
         : storedDuration;
       const alert = Number(saved.alert);
       const volume = Number(saved.volume ?? DEFAULTS.volume);
-      const savedSettingsVersion = Number(saved.settingsVersion ?? 0);
       const sound = saved.sound === "long-beep" && savedSettingsVersion < 2
         ? DEFAULTS.sound
         : ["continuous-beep", "long-beep", "double-beep", "custom"].includes(saved.sound)
@@ -79,7 +79,7 @@
 
   function persistSettings() {
     try {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...settings, settingsVersion: 2 }));
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...settings, settingsVersion: 3 }));
     } catch (error) {
       console.warn("Não foi possível salvar as configurações.", error);
       elements.settingsError.textContent = "Não foi possível salvar neste dispositivo. Verifique o espaço disponível no navegador.";
