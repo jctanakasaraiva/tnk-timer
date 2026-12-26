@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const DEFAULTS = { duration: 20, alert: 15, volume: 50, sound: "long-beep" };
+  const DEFAULTS = { duration: 20, alert: 15, volume: 50, sound: "continuous-beep" };
   const SETTINGS_KEY = "tempo-countdown-settings";
   const CIRCUMFERENCE = 2 * Math.PI * 136;
   const MIN_DURATION = 1;
@@ -11,6 +11,7 @@
   const NORMAL_COUNTDOWN_BEEP_DURATION = 0.12;
   const COUNTDOWN_TONE_HZ = 880;
   const ALERT_TONE_HZ = 1056;
+  const FINAL_TONE_HZ = 660;
   const elements = {
     ring: document.querySelector("#ring-progress"),
     timerValue: document.querySelector("#timer-value"),
@@ -54,9 +55,12 @@
         : storedDuration;
       const alert = Number(saved.alert);
       const volume = Number(saved.volume ?? DEFAULTS.volume);
-      const sound = ["long-beep", "double-beep", "custom"].includes(saved.sound)
-        ? saved.sound
-        : DEFAULTS.sound;
+      const savedSettingsVersion = Number(saved.settingsVersion ?? 0);
+      const sound = saved.sound === "long-beep" && savedSettingsVersion < 2
+        ? DEFAULTS.sound
+        : ["continuous-beep", "long-beep", "double-beep", "custom"].includes(saved.sound)
+          ? saved.sound
+          : DEFAULTS.sound;
       if (!Number.isInteger(duration) || duration < MIN_DURATION || duration > MAX_DURATION) {
         return { ...DEFAULTS };
       }
@@ -75,7 +79,7 @@
 
   function persistSettings() {
     try {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...settings, settingsVersion: 1 }));
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...settings, settingsVersion: 2 }));
     } catch (error) {
       console.warn("Não foi possível salvar as configurações.", error);
       elements.settingsError.textContent = "Não foi possível salvar neste dispositivo. Verifique o espaço disponível no navegador.";
@@ -200,6 +204,10 @@
   }
 
   function playGeneratedFinalSound() {
+    if (settings.sound === "continuous-beep") {
+      playTone(FINAL_TONE_HZ, 1.1, beepVolume());
+      return;
+    }
     const beep = countdownBeepSettings(0);
     const beepCount = settings.sound === "double-beep" ? 2 : Math.ceil(1.1 / beep.interval);
     for (let index = 0; index < beepCount; index += 1) {
@@ -210,14 +218,14 @@
   function playFinalSound() {
     if (settings.sound === "custom") {
       if (!customAudioReady) {
-        playGeneratedFinalSound();
+        playTone(FINAL_TONE_HZ, 1.1, beepVolume());
         return;
       }
       elements.customAudio.currentTime = 0;
       elements.customAudio.volume = settings.volume / 100;
       elements.customAudio.play().catch((error) => {
         console.warn("Não foi possível reproduzir o áudio selecionado.", error);
-        playGeneratedFinalSound();
+        playTone(FINAL_TONE_HZ, 1.1, beepVolume());
       });
       return;
     }

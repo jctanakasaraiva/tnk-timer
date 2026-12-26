@@ -7,14 +7,15 @@ Aplicação estática (HTML, CSS e JavaScript), sem backend ou processo de build
 - Duração de teste padrão de 20 segundos e alerta inicial em 15 segundos.
 - Toque no círculo para iniciar ou reiniciar a contagem do começo; não há modo de pausa.
 - Bipes dos últimos 10 segundos acelerando de 750 ms até 50 ms, no ritmo do exemplo de áudio. O alerta configurado toca três vezes.
-- Os bipes finais gerados usam o mesmo intervalo de 50 ms, tom e volume compensado dos bipes no fim da contagem.
+- O som final padrão é um bip único contínuo de 660 Hz, no tom original.
+- As opções de bipes finais rápidos usam o mesmo intervalo de 50 ms, tom e volume compensado dos bipes no fim da contagem.
 - Controle de volume dos bipes, com compensação automática nos pulsos mais curtos.
 - As configurações podem ser salvas durante a contagem. Se a duração mudar, a contagem recomeça com o novo valor; os outros ajustes entram sem reiniciar o timer.
 - Ao terminar, toca o som final configurado.
 - Anel verde a vermelho conforme o tempo passa e fundo alternado amarelo/vermelho nos últimos 10 segundos.
 - Layout que se adapta às orientações vertical e horizontal do celular.
 - Configurações de duração, alerta e som final salvas localmente no navegador.
-- Opção de sequência de bipes rápidos, dois bipes rápidos ou áudio próprio selecionado no dispositivo. O áudio próprio mantém o som e ritmo do arquivo, não é enviado ao site e precisa ser selecionado novamente após recarregar a página.
+- Opção de bip contínuo, sequência de bipes rápidos, dois bipes rápidos ou áudio próprio selecionado no dispositivo. O áudio próprio mantém o som e ritmo do arquivo, não é enviado ao site e precisa ser selecionado novamente após recarregar a página.
 - Solicitação para manter a tela ativa enquanto o app está aberto.
 
 ## Compatibilidade e áudio
