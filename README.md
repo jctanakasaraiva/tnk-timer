@@ -7,7 +7,7 @@ Aplicação estática (HTML, CSS e JavaScript), sem backend ou processo de build
 - Duração padrão de 60 segundos e alerta inicial em 15 segundos.
 - Toque no círculo para iniciar ou reiniciar a contagem do começo; não há modo de pausa.
 - Bipes dos últimos 10 segundos acelerando de 750 ms até 50 ms, no ritmo do exemplo de áudio. O alerta configurado toca três vezes.
-- O som final padrão é um bip único contínuo de 660 Hz, no tom original.
+- O som final padrão é um bip único contínuo de 880 Hz, na mesma frequência dos bipes rápidos.
 - As opções de bipes finais rápidos usam o mesmo intervalo de 50 ms, tom e volume compensado dos bipes no fim da contagem.
 - Controle de volume dos bipes, com compensação automática nos pulsos mais curtos.
 - As configurações podem ser salvas durante a contagem. Se a duração mudar, a contagem recomeça com o novo valor; os outros ajustes entram sem reiniciar o timer.
