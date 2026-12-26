@@ -11,7 +11,6 @@
   const NORMAL_COUNTDOWN_BEEP_DURATION = 0.12;
   const COUNTDOWN_TONE_HZ = 880;
   const ALERT_TONE_HZ = 1056;
-  const FINAL_TONE_HZ = 660;
   const elements = {
     ring: document.querySelector("#ring-progress"),
     timerValue: document.querySelector("#timer-value"),
@@ -165,6 +164,16 @@
     return MIN_URGENCY_INTERVAL + (INITIAL_URGENCY_INTERVAL - MIN_URGENCY_INTERVAL) * progress;
   }
 
+  function countdownBeepSettings(remainingSeconds) {
+    const interval = urgencyBeepInterval(remainingSeconds);
+    const duration = Math.min(NORMAL_COUNTDOWN_BEEP_DURATION, interval * 0.7);
+    const volume = Math.min(
+      0.9,
+      beepVolume() * Math.sqrt(NORMAL_COUNTDOWN_BEEP_DURATION / duration),
+    );
+    return { interval, duration, volume };
+  }
+
   function scheduleCountdownBeeps() {
     clearTimeout(countdownBeepTimeoutId);
     countdownBeepTimeoutId = null;
@@ -184,37 +193,35 @@
     const now = Date.now();
     const remainingSeconds = Math.max(0, (endAt - now) / 1000);
     if (remainingSeconds <= 0) return;
-    const beepInterval = urgencyBeepInterval(remainingSeconds);
-    const beepDuration = Math.min(NORMAL_COUNTDOWN_BEEP_DURATION, beepInterval * 0.7);
-    const beepVolumeLevel = Math.min(
-      0.9,
-      beepVolume() * Math.sqrt(NORMAL_COUNTDOWN_BEEP_DURATION / beepDuration),
-    );
-    playTone(COUNTDOWN_TONE_HZ, beepDuration, beepVolumeLevel, 0, "square");
-    nextCountdownBeepAt = now + beepInterval * 1000;
+    const beep = countdownBeepSettings(remainingSeconds);
+    playTone(COUNTDOWN_TONE_HZ, beep.duration, beep.volume, 0, "square");
+    nextCountdownBeepAt = now + beep.interval * 1000;
     scheduleNextCountdownBeep();
+  }
+
+  function playGeneratedFinalSound() {
+    const beep = countdownBeepSettings(0);
+    const beepCount = settings.sound === "double-beep" ? 2 : Math.ceil(1.1 / beep.interval);
+    for (let index = 0; index < beepCount; index += 1) {
+      playTone(COUNTDOWN_TONE_HZ, beep.duration, beep.volume, index * beep.interval, "square");
+    }
   }
 
   function playFinalSound() {
     if (settings.sound === "custom") {
       if (!customAudioReady) {
-        playTone(FINAL_TONE_HZ, 1.1, beepVolume());
+        playGeneratedFinalSound();
         return;
       }
       elements.customAudio.currentTime = 0;
       elements.customAudio.volume = settings.volume / 100;
       elements.customAudio.play().catch((error) => {
         console.warn("Não foi possível reproduzir o áudio selecionado.", error);
-        playTone(FINAL_TONE_HZ, 1.1, beepVolume());
+        playGeneratedFinalSound();
       });
       return;
     }
-    if (settings.sound === "double-beep") {
-      playTone(FINAL_TONE_HZ, 0.32, beepVolume());
-      playTone(COUNTDOWN_TONE_HZ, 0.52, beepVolume(), 0.42);
-      return;
-    }
-    playTone(FINAL_TONE_HZ, 1.1, beepVolume());
+    playGeneratedFinalSound();
   }
 
   function updateCountdown() {
