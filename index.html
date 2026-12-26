@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101815">
+    <meta name="description" content="Um countdown simples para usar no celular.">
+    <title>TnkTimer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="TnkTimer, início">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span><span class="brand-name">Tnk</span><span class="brand-timer">Timer</span></span>
+        </a>
+        <div class="header-actions">
+          <span class="wake-status" id="wake-status" role="status" aria-label="Solicitando manter a tela ativa" title="Solicitando manter a tela ativa">
+            <span class="status-dot" aria-hidden="true"></span>
+          </span>
+          <button class="icon-button" id="settings-open" type="button" aria-label="Abrir configurações" title="Configurações">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/><path d="m19.4 15 .04.03a1.8 1.8 0 0 1-2.55 2.55l-.03-.04a1.8 1.8 0 0 0-3.06 1.27v.1a1.8 1.8 0 0 1-3.6 0v-.06a1.8 1.8 0 0 0-3.07-1.27l-.03.04a1.8 1.8 0 1 1-2.55-2.55l.04-.03a1.8 1.8 0 0 0-1.27-3.06h-.1a1.8 1.8 0 0 1 0-3.6h.06a1.8 1.8 0 0 0 1.27-3.07l-.04-.03a1.8 1.8 0 1 1 2.55-2.55l.03.04a1.8 1.8 0 0 0 3.06-1.27v-.1a1.8 1.8 0 0 1 3.6 0v.06a1.8 1.8 0 0 0 3.07 1.27l.03-.04a1.8 1.8 0 1 1 2.55 2.55l-.04.03a1.8 1.8 0 0 0 1.27 3.06h.1a1.8 1.8 0 0 1 0 3.6h-.06A1.8 1.8 0 0 0 19.4 15Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="timer-section" aria-label="Countdown">
+        <button class="timer-orbit" id="timer-action" type="button" aria-label="Iniciar countdown de 20 segundos">
+          <svg class="timer-ring" viewBox="0 0 300 300" aria-hidden="true">
+            <circle class="ring-track" cx="150" cy="150" r="136"></circle>
+            <circle class="ring-progress" id="ring-progress" cx="150" cy="150" r="136"></circle>
+          </svg>
+          <span class="timer-center">
+            <span class="timer-value" id="timer-value" role="timer" aria-live="off">00:20</span>
+          </span>
+        </button>
+      </section>
+    </main>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form id="settings-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">DO SEU JEITO</p>
+            <h2 id="settings-title">Configurações</h2>
+          </div>
+          <button class="icon-button close-button" id="settings-close" type="button" aria-label="Fechar configurações">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+
+        <label class="field-label" for="duration-input">Duração do countdown</label>
+        <div class="number-field">
+          <input id="duration-input" name="duration" type="number" min="1" max="86400" step="1" value="20" inputmode="numeric" required>
+          <span>segundos</span>
+        </div>
+        <p class="field-note">De 1 segundo até 24 horas.</p>
+
+        <label class="field-label" for="alert-input">Alerta quando faltarem</label>
+        <div class="number-field">
+          <input id="alert-input" name="alert" type="number" min="0" max="86400" step="1" value="15" inputmode="numeric" required>
+          <span>segundos</span>
+        </div>
+        <p class="field-note">Use 0 para desativar o alerta inicial. Os bipes dos últimos 10 segundos continuam ativos.</p>
+
+        <label class="field-label" for="volume-input">Volume dos bipes</label>
+        <div class="range-field">
+          <input id="volume-input" name="volume" type="range" min="0" max="100" step="1" value="50">
+          <output id="volume-value" for="volume-input">50%</output>
+        </div>
+
+        <label class="field-label" for="sound-select">Som ao finalizar</label>
+        <select id="sound-select" name="sound">
+          <option value="long-beep">Bip longo</option>
+          <option value="double-beep">Dois bipes</option>
+          <option value="custom">Meu arquivo de áudio…</option>
+        </select>
+        <div class="upload-area" id="upload-area" hidden>
+          <label class="upload-label" for="audio-input">Escolher áudio do dispositivo</label>
+          <input id="audio-input" type="file" accept="audio/*">
+          <span class="field-note" id="upload-note">MP3, WAV, OGG ou outro formato compatível com seu navegador.</span>
+        </div>
+
+        <p class="dialog-error" id="settings-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="text-button" id="settings-cancel" type="button">Cancelar</button>
+          <button class="primary-button save-button" type="submit">Salvar ajustes</button>
+        </div>
+        <p class="license-note">Os sons enviados são reproduzidos apenas no seu dispositivo e não são enviados a um servidor. Sons de terceiros não vêm incluídos; use arquivos com licença adequada.</p>
+      </form>
+    </dialog>
+
+    <audio id="custom-audio" preload="none"></audio>
+  </body>
+</html>
