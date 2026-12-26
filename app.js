@@ -133,6 +133,15 @@
     return audioContext;
   }
 
+  function prepareAudioSession() {
+    if (!("audioSession" in navigator)) return;
+    try {
+      navigator.audioSession.type = "transient";
+    } catch (error) {
+      console.warn("Não foi possível ajustar a sessão de áudio.", error);
+    }
+  }
+
   function playTone(frequency, duration, volume = 0.15, delay = 0, type = "sine") {
     const context = getAudioContext();
     if (!context || volume <= 0) return;
@@ -289,6 +298,7 @@
   }
 
   function startCountdown() {
+    prepareAudioSession();
     getAudioContext();
     clearInterval(intervalId);
     clearTimeout(countdownBeepTimeoutId);

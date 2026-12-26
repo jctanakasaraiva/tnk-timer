@@ -22,6 +22,8 @@ Aplicação estática (HTML, CSS e JavaScript), sem backend ou processo de build
 
 A tela ativa usa a Screen Wake Lock API, disponível em navegadores compatíveis e normalmente apenas em HTTPS. Em aparelhos/navegadores sem suporte, a página informa que não consegue impedir o bloqueio automático da tela; o usuário pode precisar ajustar o bloqueio automático do aparelho. O bloqueio pode ser liberado automaticamente pelo sistema quando o app vai para segundo plano.
 
+Em navegadores que oferecem a Audio Session API, o timer declara os bipes como áudio transitório de notificação. A escolha entre alto-falante e fone continua sob controle do sistema.
+
 Os áudios dos links de exemplo não são incluídos: a disponibilidade de um som em um site não confirma que ele seja livre para redistribuição. A opção de arquivo próprio permite usar sons que o usuário tenha direito de utilizar. Os bipes gerados pelo app não precisam de arquivos externos.
 
 O Google Fonts é usado para a tipografia; se não houver internet, o navegador usa fontes de sistema.
