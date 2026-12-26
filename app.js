@@ -11,7 +11,7 @@
   const NORMAL_COUNTDOWN_BEEP_DURATION = 0.12;
   const COUNTDOWN_TONE_HZ = 880;
   const ALERT_TONE_HZ = 1056;
-  const FINAL_TONE_HZ = 660;
+  const FINAL_TONE_HZ = COUNTDOWN_TONE_HZ;
   const elements = {
     ring: document.querySelector("#ring-progress"),
     timerValue: document.querySelector("#timer-value"),
